@@ -1,6 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+const [scrollPosition, setScrollPosition] = useState(0);
+useEffect(() => {
+  const handleScroll = () => {
+    setScrollPosition(window.scrollY);
+  };
+  window.addEventListener('scroll', handleScroll);
+  return () => {
+    window.removeEventListener('scroll', handleScroll);
+  };
+}, []);
 import { listUpdates } from "@/lib/api";
 import UpdateCard from "./UpdateCard";
 
@@ -88,16 +98,13 @@ export default function Feed({ auth, refreshToken }) {
     }
   }
 
-return (
+  return (
     <div className="feed">
       <div className="filter-bar">
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
         >
-      {scrollPosition > 500 && (
-        <button className="jump-to-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top</button>
-      )}
           <option value="">All statuses</option>
           {STATUS_OPTIONS.map((s) => (
             <option key={s} value={s}>
